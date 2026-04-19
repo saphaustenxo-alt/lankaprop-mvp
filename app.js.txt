@@ -1,0 +1,35 @@
+let state = {
+    listings: [],
+    clients: [],
+    appointments: [],
+    currentView: 'dashboard'
+};
+
+function navigate(view) {
+    state.currentView = view;
+
+    document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === view);
+    });
+
+    render();
+}
+
+function render() {
+    const container = document.getElementById('view-container');
+
+    container.innerHTML = `
+        <h1>${state.currentView}</h1>
+        <p>MVP running successfully 🚀</p>
+    `;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.addEventListener('click', () => navigate(btn.dataset.view));
+    });
+
+    render();
+});
+
+window.navigate = navigate;
